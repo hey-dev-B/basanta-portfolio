@@ -1,0 +1,203 @@
+{
+  "firmtech": {
+    "icon": "/apps/firmtech/icon.webp",
+    "color": "rgb(24 8 24)",
+    "category": "Health & Fitness",
+    "screenshots": [
+      {
+        "src": "/apps/firmtech/shot-1.webp",
+        "width": 420,
+        "height": 746
+      },
+      {
+        "src": "/apps/firmtech/shot-2.webp",
+        "width": 420,
+        "height": 746
+      },
+      {
+        "src": "/apps/firmtech/shot-3.webp",
+        "width": 420,
+        "height": 746
+      },
+      {
+        "src": "/apps/firmtech/shot-4.webp",
+        "width": 420,
+        "height": 746
+      }
+    ]
+  },
+  "eyaatri": {
+    "icon": "/apps/eyaatri/icon.webp",
+    "color": "rgb(8 40 72)",
+    "category": "Travel",
+    "screenshots": [
+      {
+        "src": "/apps/eyaatri/shot-1.webp",
+        "width": 420,
+        "height": 912
+      },
+      {
+        "src": "/apps/eyaatri/shot-2.webp",
+        "width": 420,
+        "height": 912
+      },
+      {
+        "src": "/apps/eyaatri/shot-3.webp",
+        "width": 420,
+        "height": 912
+      },
+      {
+        "src": "/apps/eyaatri/shot-4.webp",
+        "width": 420,
+        "height": 912
+      }
+    ]
+  },
+  "digital-yatra-affiliate": {
+    "icon": "/apps/digital-yatra-affiliate/icon.webp",
+    "color": "rgb(216 168 40)",
+    "category": "Business",
+    "screenshots": [
+      {
+        "src": "/apps/digital-yatra-affiliate/shot-1.webp",
+        "width": 420,
+        "height": 908
+      },
+      {
+        "src": "/apps/digital-yatra-affiliate/shot-2.webp",
+        "width": 420,
+        "height": 908
+      },
+      {
+        "src": "/apps/digital-yatra-affiliate/shot-3.webp",
+        "width": 420,
+        "height": 908
+      },
+      {
+        "src": "/apps/digital-yatra-affiliate/shot-4.webp",
+        "width": 420,
+        "height": 908
+      }
+    ]
+  },
+  "digital-yatra-partner": {
+    "icon": "/apps/digital-yatra-partner/icon.webp",
+    "color": "rgb(8 72 104)",
+    "category": "Business",
+    "screenshots": [
+      {
+        "src": "/apps/digital-yatra-partner/shot-1.webp",
+        "width": 420,
+        "height": 908
+      },
+      {
+        "src": "/apps/digital-yatra-partner/shot-2.webp",
+        "width": 420,
+        "height": 908
+      },
+      {
+        "src": "/apps/digital-yatra-partner/shot-3.webp",
+        "width": 420,
+        "height": 908
+      },
+      {
+        "src": "/apps/digital-yatra-partner/shot-4.webp",
+        "width": 420,
+        "height": 908
+      }
+    ]
+  },
+  "trackon": {
+    "icon": "/apps/trackon/icon.webp",
+    "color": "rgb(248 248 248)",
+    "category": "Maps and navigation",
+    "screenshots": []
+  },
+  "dreemz": {
+    "icon": "/apps/dreemz/icon.webp",
+    "color": "rgb(248 56 120)",
+    "category": "Social",
+    "screenshots": []
+  },
+  "aitc-homes": {
+    "icon": "/apps/aitc-homes/icon.webp",
+    "color": "rgb(40 56 72)",
+    "category": "Business",
+    "screenshots": [
+      {
+        "src": "/apps/aitc-homes/shot-1.webp",
+        "width": 420,
+        "height": 912
+      },
+      {
+        "src": "/apps/aitc-homes/shot-2.webp",
+        "width": 420,
+        "height": 912
+      },
+      {
+        "src": "/apps/aitc-homes/shot-3.webp",
+        "width": 420,
+        "height": 912
+      },
+      {
+        "src": "/apps/aitc-homes/shot-4.webp",
+        "width": 420,
+        "height": 912
+      }
+    ]
+  },
+  "r-u-in": {
+    "icon": "/apps/r-u-in/icon.webp",
+    "color": "rgb(248 248 248)",
+    "category": "Sports",
+    "screenshots": [
+      {
+        "src": "/apps/r-u-in/shot-1.webp",
+        "width": 420,
+        "height": 746
+      },
+      {
+        "src": "/apps/r-u-in/shot-2.webp",
+        "width": 420,
+        "height": 746
+      },
+      {
+        "src": "/apps/r-u-in/shot-3.webp",
+        "width": 420,
+        "height": 746
+      },
+      {
+        "src": "/apps/r-u-in/shot-4.webp",
+        "width": 420,
+        "height": 746
+      }
+    ]
+  },
+  "my-jwalaji": {
+    "icon": "/apps/my-jwalaji/icon.webp",
+    "color": "rgb(248 248 248)",
+    "category": "Business",
+    "screenshots": [
+      {
+        "src": "/apps/my-jwalaji/shot-1.webp",
+        "width": 420,
+        "height": 908
+      },
+      {
+        "src": "/apps/my-jwalaji/shot-2.webp",
+        "width": 420,
+        "height": 908
+      },
+      {
+        "src": "/apps/my-jwalaji/shot-3.webp",
+        "width": 420,
+        "height": 908
+      },
+      {
+        "src": "/apps/my-jwalaji/shot-4.webp",
+        "width": 420,
+        "height": 908
+      }
+    ]
+  }
+}
