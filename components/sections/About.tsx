@@ -1,6 +1,6 @@
 "use client";
 import { ChevronDown } from "lucide-react";
-import { useReducedMotion, useScroll, useTransform } from "motion/react";
+import { useScroll, useTransform } from "motion/react";
 import * as m from "motion/react-m";
 import { ThemedPhoto } from "@/components/ui/ThemedPhoto";
 import { useRef, useState } from "react";
@@ -10,13 +10,12 @@ import { haptic } from "@/lib/haptics";
 /** Portrait with a gentle parallax and caption chips, framed like a profile card. */
 function Portrait() {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["-5%", "5%"]);
 
   return (
     <figure ref={ref} className="relative aspect-[4/5] w-full overflow-hidden rounded-[1.75rem] border border-line bg-surface-2 shadow-xl sm:aspect-auto sm:h-full sm:min-h-[22rem]">
-      <m.div style={{ y: reduce ? 0 : y }} className="absolute inset-x-0 -inset-y-[6%]">
+      <m.div style={{ y }} className="parallax absolute inset-x-0 -inset-y-[6%]">
         <ThemedPhoto alt={profile.photoAlt} fill sizes="(min-width: 640px) 224px, 90vw" className="object-cover object-[52%_20%]" />
       </m.div>
       <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />

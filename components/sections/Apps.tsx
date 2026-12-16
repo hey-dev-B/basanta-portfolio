@@ -258,7 +258,7 @@ export function Apps() {
           className="overflow-hidden rounded-[1.5rem] py-2"
         >
           <m.ul
-            drag={reduce ? false : "x"}
+            drag="x"
             dragControls={drag}
             dragListener={false}
             dragConstraints={{ left: -(count - 1) * step, right: 0 }}

@@ -144,7 +144,7 @@ export function CareerLadder({ ladder, onPick }: { ladder: Step[]; onPick: (id: 
                 )}
               >
                 {/* Light sweep across the card in focus */}
-                {on && !reduce && (
+                {on && (
                   <m.span
                     aria-hidden
                     key={`sweep-${active}`}
@@ -158,7 +158,7 @@ export function CareerLadder({ ladder, onPick }: { ladder: Step[]; onPick: (id: 
                 <span className="flex items-center justify-between">
                   <m.span
                     key={on ? `icon-on-${active}` : "icon"}
-                    initial={on && !reduce ? { scale: 0.6, rotate: -20 } : false}
+                    initial={on ? { scale: 0.6, rotate: -20 } : false}
                     animate={{ scale: 1, rotate: 0 }}
                     transition={{ type: "spring", stiffness: 400, damping: 14 }}
                     className={cn("grid size-10 place-items-center rounded-xl transition-colors duration-500", on ? "bg-accent text-on-accent" : "bg-surface-2 text-accent")}
