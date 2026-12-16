@@ -62,26 +62,36 @@ export interface LeadershipArea {
   points: string[];
 }
 
+/** When mobile work began. Years of experience across the site are counted from here, so they update by themselves. */
+export const mobileSince = new Date("2018-12-01");
+const now = new Date();
+export const yearsOfExperience =
+  now.getFullYear() - mobileSince.getFullYear() - (now.getMonth() < mobileSince.getMonth() ? 1 : 0);
+export const experienceLabel = `${yearsOfExperience}+`;
+
 export const profile = {
   name: "Basanta Sunuwar",
   firstName: "Basanta",
   title: "Lead Mobile Software Engineer",
-  current: { title: "Project Engineering Manager", company: "Metalogic Software", since: "Oct 2026" },
+  current: { title: "Principal Engineering Manager", company: "Metalogic Software", since: "Oct 2026" },
   valueStatement: "I build scalable, user-focused mobile apps and lead the team that ships them.",
   email: "dev.itsmebasn@gmail.com",
   cvPath: "/Basanta-Sunuwar-CV.pdf",
   photo: "/portrait.webp", // dark theme
   photoLight: "/portrait-light.webp", // light theme
   photoAlt: "Portrait of Basanta Sunuwar",
+  cover: "/cover.svg", // developer-workspace banner on the phone preview's profile screen; swap for a photo such as /cover.jpg
   linkedin: "https://www.linkedin.com/in/basanta-sunuwar-531b7a1b2/",
   github: "" as string, // add your profile URL to show a GitHub button
+  /** Total apps live on the App Store and Google Play. Only a few are featured on the site. */
+  liveApps: "30+",
   quickFacts: [
-    { value: "7+", label: "years building apps" },
+    { value: experienceLabel, label: "years building apps" },
     { value: "4", label: "stacks: Flutter, Android, iOS, React Native" },
     { value: "2024", label: "leading mobile teams since" },
   ],
   about: [
-    "I'm a hands-on mobile engineer with 7+ years of experience across Flutter, Android, iOS and React Native. Flutter is my home ground: Clean Architecture, state management, testing and the full app lifecycle.",
+    `I'm a hands-on mobile engineer with ${experienceLabel} years of experience across Flutter, Android, iOS and React Native. Flutter is my home ground: Clean Architecture, state management, testing and the full app lifecycle.`,
     "I also lead. I set up architecture and coding standards, mentor developers, form in-house teams and keep delivery predictable.",
   ],
   education: [
@@ -95,7 +105,7 @@ export const profile = {
 export const experience: Role[] = [
   {
     id: "metalogic-pem",
-    title: "Project Engineering Manager",
+    title: "Principal Engineering Manager",
     company: "Metalogic Software",
     start: "Oct 2026",
     end: "Present",
@@ -323,6 +333,52 @@ export const featuredProjects = featuredBase.map(withAssets);
 
 export const moreProjects: Project[] = [
   {
+    id: "reed",
+    name: "REED",
+    tagline: "Government of Nepal · World Bank",
+    description:
+      "Rural Enterprise and Economic Development project led by the Ministry of Agriculture and Livestock Development (MoALD) with World Bank support. It strengthens rural market linkages, promotes entrepreneurship and creates jobs across key economic corridors.",
+  },
+  {
+    id: "bpbb",
+    name: "BPBB (Beti Padhau Beti Bachau)",
+    tagline: "Sudurpashchim Province · Women's development",
+    description:
+      "Built for the Sudurpashchim Province Government as part of an international women's development programme, tracking the project's activities and overall progress.",
+  },
+  {
+    id: "arm",
+    name: "ARM (Annapurna Rural Municipality)",
+    tagline: "Government · Local development",
+    description: "Government app for Annapurna Rural Municipality to manage local development work and the municipality's internal resources.",
+  },
+  {
+    id: "hrmis",
+    name: "HRMIS",
+    tagline: "Human Resource Management Information System",
+    description:
+      "A central platform for employee records, attendance, leave, payroll, recruitment and performance, replacing scattered spreadsheets and paper files.",
+  },
+  {
+    id: "janakpurdham",
+    name: "JanakpurDham App",
+    tagline: "Civic alerts & city information",
+    description: "Alert management, development updates and public information for Janakpur, in one app for residents.",
+  },
+  {
+    id: "milaap",
+    name: "Milaap",
+    tagline: "Business idea matchmaking",
+    description:
+      "Swipe-style matching, like a dating app, for business: idea makers pitch their ideas and get matched with potential clients and investors.",
+  },
+  {
+    id: "goodnight",
+    name: "GoodNight",
+    tagline: "Kids · Bedtime stories",
+    description: "Bedtime stories and videos for young children, with a library of kids' and night-time stories.",
+  },
+  {
     id: "mbbf",
     name: "My Bed Bug Finder",
     description: "Detects bed bugs using a hardware wand and sends the results to the app.",
@@ -343,13 +399,6 @@ export const moreProjects: Project[] = [
     tech: ["React Native", "Firebase"],
     note: "Available in Israel only",
   },
-  { id: "reed", name: "REED" },
-  { id: "arm", name: "ARM (Annapurna Rural Municipality)" },
-  { id: "hrmis", name: "HRMIS" },
-  { id: "bpbb", name: "BPBB (Beti Padhau Beti Bachau)" },
-  { id: "janakpurdham", name: "JanakpurDham App" },
-  { id: "goodnight", name: "GoodNight" },
-  { id: "milaap", name: "Milaap" },
 ];
 
 export const skillGroups: SkillGroup[] = [
@@ -444,5 +493,5 @@ export type AchievementId = keyof typeof achievements;
 export const seo = {
   title: "Basanta Sunuwar · Lead Mobile Software Engineer",
   description:
-    "Basanta Sunuwar builds and ships Flutter, Android, iOS and React Native apps and leads the teams that do it. 7+ years of mobile experience.",
+    `Basanta Sunuwar builds and ships Flutter, Android, iOS and React Native apps and leads the teams that do it. ${experienceLabel} years of mobile experience.`,
 };

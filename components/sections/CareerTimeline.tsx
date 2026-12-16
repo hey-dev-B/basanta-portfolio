@@ -1,12 +1,12 @@
 "use client";
-import { Building2, ChevronDown, ChevronRight, ClipboardList, GraduationCap, Smartphone, Users, type LucideIcon } from "lucide-react";
+import { Building2, ChevronDown, ClipboardList, GraduationCap, Smartphone, Users, type LucideIcon } from "lucide-react";
 import { useState } from "react";
 import { Chips } from "@/components/ui/Chip";
+import { CareerLadder, type Step } from "./CareerLadder";
 import type { Category, CareerRole } from "@/lib/career";
 import { haptic } from "@/lib/haptics";
 import { cn, scrollToId } from "@/lib/utils";
 
-interface Step { id: string; title: string; company: string; year: string; current: boolean }
 
 const filters = ["All", "Leadership", "Engineering", "Early career"] as const;
 type Filter = (typeof filters)[number];
@@ -59,38 +59,7 @@ export function CareerTimeline({ roles, ladder }: { roles: CareerRole[]; ladder:
 
   return (
     <div>
-      {/* Career ladder */}
-      <h3 className="mb-3 font-mono text-xs uppercase tracking-widest text-muted">Career progression</h3>
-      <ol aria-label="Career progression, oldest first" className="scrollbar-none -mx-4 mb-8 flex snap-x items-stretch gap-1 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
-        {ladder.map((s, i) => (
-          <li key={s.id} className="reveal flex shrink-0 snap-start items-center gap-1">
-            <button
-              type="button"
-              onClick={() => jump(s.id)}
-              className={cn(
-                "group relative h-full min-h-[5.5rem] w-40 rounded-2xl border p-3 text-left transition-transform duration-300 ease-spring hover:-translate-y-1 active:scale-95",
-                s.current ? "border-accent bg-accent/10" : "border-line bg-surface",
-              )}
-            >
-              <span className={cn("flex items-center justify-between font-mono text-xs", s.current ? "font-semibold text-fg" : "text-accent")}>
-                {s.year}
-                {s.current && (
-                  <span className="flex items-center gap-1 text-[10px] uppercase tracking-wider">
-                    <span className="relative grid size-2 place-items-center">
-                      <span aria-hidden className="ping absolute size-full rounded-full bg-emerald-500" />
-                      <span aria-hidden className="relative size-1.5 rounded-full bg-emerald-500" />
-                    </span>
-                    Now
-                  </span>
-                )}
-              </span>
-              <span className="mt-1 block text-sm font-semibold leading-tight">{s.title}</span>
-              <span className="mt-0.5 block text-xs text-muted">{s.company}</span>
-            </button>
-            {i < ladder.length - 1 && <ChevronRight aria-hidden className="size-4 shrink-0 text-muted" />}
-          </li>
-        ))}
-      </ol>
+      <CareerLadder ladder={ladder} onPick={jump} />
 
       {/* Controls */}
       <div className="mb-4 flex flex-wrap items-center gap-2">

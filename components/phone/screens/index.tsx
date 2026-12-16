@@ -1,8 +1,9 @@
-import { Bell, Check, Send } from "lucide-react";
+import { BadgeCheck, Bell, Check, Download, Send } from "lucide-react";
 import Image from "next/image";
 import * as m from "motion/react-m";
 import { AppIcon } from "@/components/ui/AppIcon";
 import { Avatar } from "@/components/ui/Avatar";
+import { CountUp } from "@/components/ui/CountUp";
 import { deliveryLoop, experience, featuredProjects, leadership, profile } from "@/lib/data";
 import { rise, stagger } from "@/lib/motion";
 import { liveLinks } from "@/lib/utils";
@@ -14,18 +15,80 @@ const Stage = ({ className, children }: { className?: string; children: React.Re
 );
 
 export function ProfileScreen() {
+  const apps = featuredProjects.filter((p) => liveLinks(p.links).length > 0).slice(0, 4);
+  const [years, platforms] = profile.quickFacts;
+  const stats = [
+    { value: years!.value, label: "Years" },
+    { value: profile.liveApps, label: "Live apps" },
+    { value: platforms!.value, label: "Platforms" },
+  ];
+
   return (
-    <Stage className="flex h-full flex-col items-center justify-center gap-3 px-5 text-center">
-      <m.div variants={rise}><Avatar size={104} /></m.div>
-      <m.p variants={rise} className={title}>{profile.name}</m.p>
-      <m.p variants={rise} className="text-sm text-muted">{profile.title}</m.p>
-      <div className="mt-3 grid w-full gap-2">
-        {profile.quickFacts.map((f) => (
-          <m.p key={f.label} variants={rise} className={`${tile} flex items-center gap-3 text-left`}>
-            <span className="font-mono text-lg font-bold text-accent">{f.value}</span>
-            <span className="text-xs text-muted">{f.label}</span>
-          </m.p>
-        ))}
+    <Stage className="flex h-full flex-col">
+      {/* Cover */}
+      <m.div variants={rise} className="relative mx-3 h-24 shrink-0 overflow-hidden rounded-3xl bg-surface-2">
+        <Image src={profile.cover} alt="" fill sizes="300px" className="object-cover" />
+        <span className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/30 to-transparent" />
+      </m.div>
+
+      <div className="-mt-11 flex flex-col items-center px-4 text-center">
+        <m.div variants={rise} className="relative">
+          <Avatar size={88} />
+          <span className="absolute bottom-1 right-1 grid size-5 place-items-center rounded-full border-2 border-bg bg-emerald-500">
+            <span className="ping absolute size-full rounded-full bg-emerald-500" />
+          </span>
+        </m.div>
+        <m.p variants={rise} className="mt-2 flex items-center gap-1 font-display text-lg font-bold leading-tight">
+          {profile.name} <BadgeCheck className="size-4 fill-accent text-on-accent" />
+        </m.p>
+        <m.p variants={rise} className="text-[11px] text-muted">{profile.current.title} · {profile.current.company}</m.p>
+
+        {/* Stats */}
+        <m.div variants={rise} className="mt-3 grid w-full grid-cols-3 divide-x divide-line rounded-2xl border border-line bg-surface py-2.5">
+          {stats.map((s) => (
+            <p key={s.label} className="flex flex-col">
+              <CountUp value={s.value} className="font-display text-lg font-bold leading-none tabular-nums" />
+              <span className="mt-1 text-[10px] text-muted">{s.label}</span>
+            </p>
+          ))}
+        </m.div>
+
+        {/* Actions */}
+        <m.div variants={rise} className="mt-2.5 grid w-full grid-cols-[1fr_auto] gap-2">
+          <span className="flex h-9 items-center justify-center gap-1.5 rounded-xl bg-accent text-xs font-semibold text-on-accent shadow-[0_8px_20px_-8px_var(--accent)]">
+            <Send className="size-3.5" /> Let&apos;s talk
+          </span>
+          <span className="flex h-9 items-center justify-center gap-1 rounded-xl border border-line bg-surface px-3 text-xs font-semibold">
+            <Download className="size-3.5" /> CV
+          </span>
+        </m.div>
+
+        {/* Highlights */}
+        <m.div variants={rise} className="mt-3 w-full text-left">
+          <p className="font-mono text-[9px] uppercase tracking-widest text-muted">Shipped apps</p>
+          <ul className="mt-2 flex justify-between">
+            {apps.map((p) => (
+              <li key={p.id} className="flex w-14 flex-col items-center gap-1">
+                <span className="story-ring rounded-[1.1rem] p-[2px]">
+                  <AppIcon name={p.name} src={p.icon} className="size-11 border-2 border-bg" />
+                </span>
+                <span className="w-full truncate text-center text-[9px] text-muted">{p.name}</span>
+              </li>
+            ))}
+          </ul>
+        </m.div>
+
+        {/* Now */}
+        <m.div variants={rise} className={`${tile} mt-3 flex w-full items-center gap-3 text-left [@media(max-height:820px)]:hidden`}>
+          <span className="relative grid size-2.5 shrink-0 place-items-center">
+            <span className="ping absolute size-full rounded-full bg-emerald-500" />
+            <span className="relative size-2 rounded-full bg-emerald-500" />
+          </span>
+          <span className="min-w-0">
+            <span className="block text-[11px] font-semibold">Leading mobile teams since {profile.quickFacts[2]!.value}</span>
+            <span className="block truncate text-[10px] text-muted">Flutter · Android · iOS · React Native</span>
+          </span>
+        </m.div>
       </div>
     </Stage>
   );

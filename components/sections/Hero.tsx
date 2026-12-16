@@ -1,22 +1,21 @@
-import { ArrowDown, ArrowUpRight, Download } from "lucide-react";
+import { ArrowDown, ArrowUpRight, CalendarClock, Download, Layers, Rocket, Users } from "lucide-react";
 import { buttonClass } from "@/components/ui/Button";
 import { AppIcon } from "@/components/ui/AppIcon";
+import { CountUp } from "@/components/ui/CountUp";
 import { Magnetic } from "@/components/ui/Magnetic";
+import { RoleRotator } from "@/components/ui/RoleRotator";
 import { SkillIcon } from "@/components/ui/SkillIcon";
 import { ThemedPhoto } from "@/components/ui/ThemedPhoto";
 import { Tilt } from "@/components/ui/Tilt";
-import { experience, featuredProjects, levels, profile } from "@/lib/data";
+import { experience, featuredProjects, profile } from "@/lib/data";
 import { liveLinks } from "@/lib/utils";
 
+const roles = ["Flutter", "Android", "iOS", "React Native", "team leadership"];
 const stack = ["Flutter", "Dart", "Kotlin", "Swift", "iOS", "React Native", "JavaScript", "Firebase", "GraphQL", "Git", "Xcode", "CocoaPods", "Agora", "Maps", "Lottie"];
 // Role highlights floating over the portrait. Positions keep the face clear; phones show four.
 const floating = [
-  { label: "Project Engineering Manager", pos: "left-3 top-3 sm:left-auto sm:right-4 sm:top-5", d: "0ms", primary: true },
-  { label: "Team Lead", pos: "right-3 top-14 sm:right-4 sm:top-auto sm:bottom-[36%]", d: "700ms" },
-  { label: "Mobile Engineer", pos: "bottom-14 left-3 sm:left-2 sm:top-[17%] sm:bottom-auto", d: "1400ms" },
-  { label: "Organizer", pos: "bottom-14 right-3 sm:right-8 sm:bottom-[22%]", d: "2100ms" },
-  { label: "Professional Team Player", pos: "hidden sm:inline-block sm:left-3 sm:bottom-[28%]", d: "2800ms" },
-  { label: "Manager", pos: "hidden sm:inline-block sm:left-8 sm:bottom-[12%]", d: "3500ms" },
+  { label: "Team Lead", pos: "right-3 top-3 sm:right-4 sm:top-6", d: "0ms" },
+  { label: "Mobile Engineer", pos: "left-3 top-3 sm:left-2 sm:top-[22%]", d: "900ms" },
 ];
 
 const parse = (s: string) => (s === "Present" ? new Date() : new Date(`1 ${s}`));
@@ -46,85 +45,107 @@ export function Hero() {
   const liveApps = featuredProjects.filter((p) => liveLinks(p.links).length > 0);
   const year = (d: Date) => d.getFullYear();
 
+  const [years, platforms, leadingSince] = profile.quickFacts;
+  const stats = [
+    { icon: CalendarClock, value: years!.value, label: "Years building mobile apps" },
+    { icon: Rocket, value: profile.liveApps, label: "Apps live on App Store & Play" },
+    { icon: Layers, value: platforms!.value, label: "Platforms: Flutter, Android, iOS, RN" },
+    { icon: Users, value: leadingSince!.value, label: "Leading mobile teams since" },
+  ];
+
   return (
-    <div className="py-6 sm:py-8">
+    <div className="py-4 sm:py-8">
       {/* Identity */}
       <article className="card glow enter overflow-hidden">
-        <div className="grid sm:grid-cols-[1.1fr_1fr]">
-          <div className="relative order-first h-60 sm:order-last sm:h-auto sm:min-h-[26rem]">
+        <div aria-hidden className="hero-bg" />
+        <div className="grid grid-cols-[minmax(0,1fr)] sm:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+          <div className="relative order-first h-[22rem] sm:order-last sm:h-auto sm:min-h-[30rem]">
             <ThemedPhoto
               alt={profile.photoAlt}
               fill
               priority
               sizes="(min-width: 640px) 340px, 100vw"
-              className="object-cover object-[52%_14%] [mask-image:linear-gradient(to_bottom,#000_60%,transparent)] sm:[mask-image:linear-gradient(to_left,#000_62%,transparent)]"
+              className="object-cover object-[52%_14%] [mask-image:linear-gradient(to_bottom,#000_55%,transparent)] sm:[mask-image:linear-gradient(to_left,#000_60%,transparent)]"
             />
             <div aria-hidden>
               {floating.map((c) => (
-                <span key={c.label} style={{ "--d": c.d } as React.CSSProperties} className={`floaty absolute rounded-full border px-3 py-1.5 font-mono text-[11px] shadow-lg ${c.primary ? "border-accent bg-accent font-semibold text-on-accent" : "border-line bg-surface/90"} ${c.pos}`}>
-                  <span className={`mr-1.5 inline-block size-1.5 rounded-full ${c.primary ? "bg-on-accent" : "bg-accent"}`} />
+                <span key={c.label} style={{ "--d": c.d } as React.CSSProperties} className={`floaty absolute rounded-full border border-line bg-surface/80 px-3 py-1.5 text-xs font-medium shadow-lg backdrop-blur ${c.pos}`}>
+                  <span className="mr-1.5 inline-block size-1.5 rounded-full bg-accent align-middle" />
                   {c.label}
                 </span>
               ))}
             </div>
           </div>
 
-          <div className="relative z-10 -mt-10 p-5 pt-0 sm:mt-0 sm:p-8 sm:pr-2">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">{levels[0].level} · {levels[0].label}</p>
-            <h1 className="mt-3 text-[clamp(2.75rem,12vw,4.25rem)] font-bold leading-[0.95]">
+          <div className="relative z-10 -mt-24 p-5 pt-0 sm:mt-0 sm:p-8 sm:pr-2">
+            <p className="glass inline-flex max-w-full items-center gap-2 rounded-2xl px-3 py-1.5 text-xs leading-snug text-muted">
+              <span className="relative grid size-2 shrink-0 place-items-center">
+                <span aria-hidden className="ping absolute size-full rounded-full bg-emerald-500" />
+                <span aria-hidden className="relative size-2 rounded-full bg-emerald-500" />
+              </span>
+              <span>{profile.current.title} at <span className="font-medium text-fg">{profile.current.company}</span></span>
+            </p>
+            <h1 className="mt-4 text-[clamp(3rem,13vw,4.75rem)] font-bold leading-[0.92] tracking-tight">
               {profile.name.split(" ").map((word, i) => (
                 <span key={word} className="text-rise" style={{ animationDelay: `${i * 90}ms` }}>{word} </span>
               ))}
             </h1>
-            <p className="mt-3 font-display text-xl font-semibold text-accent sm:text-2xl">{profile.title}</p>
-            <p className="mt-1 text-sm text-muted">Now {profile.current.title} at {profile.current.company}</p>
-            <p className="mt-4 max-w-md text-base sm:text-lg">{profile.valueStatement}</p>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <p className="mt-4 font-display text-xl font-semibold text-accent sm:text-2xl">{profile.title}</p>
+            <p className="mt-3 max-w-md text-base text-muted sm:text-lg">{profile.valueStatement}</p>
+            <p className="mt-3 text-sm text-muted">
+              Specialised in <span className="font-semibold text-fg"><RoleRotator words={roles} /></span>
+            </p>
+
+            <div className="mt-6 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
               <Magnetic>
-                <a href="#apps" className={buttonClass("primary", "w-full whitespace-nowrap")}>View My Apps <ArrowDown aria-hidden className="size-4" /></a>
+                <a href="#apps" className={buttonClass("primary", "w-full whitespace-nowrap shadow-[0_10px_30px_-12px_var(--accent)]")}>View apps <ArrowDown aria-hidden className="size-4" /></a>
               </Magnetic>
               <Magnetic>
-                <a href={profile.cvPath} download className={buttonClass("ghost", "w-full whitespace-nowrap")}><Download aria-hidden className="size-4" /> Download CV</a>
+                <a href={profile.cvPath} download className={buttonClass("ghost", "w-full whitespace-nowrap")}><Download aria-hidden className="size-4" /> CV</a>
               </Magnetic>
             </div>
+
+            {/* Social proof */}
+            <a href="#apps" className="group mt-6 flex items-center gap-3">
+              <ul aria-label="Featured apps" className="flex -space-x-2.5">
+                {liveApps.slice(0, 5).map((p, i) => (
+                  <li key={p.id} className="enter transition-transform duration-300 group-hover:translate-x-0.5" style={{ "--d": `${400 + i * 70}ms` } as React.CSSProperties}>
+                    <AppIcon name={p.name} src={p.icon} className="size-9 border-2 border-surface" />
+                    <span className="sr-only">{p.name}</span>
+                  </li>
+                ))}
+              </ul>
+              <span className="text-sm leading-tight">
+                <b className="font-display">{profile.liveApps} apps live</b>
+                <span className="block text-xs text-muted">App Store &amp; Google Play <ArrowUpRight aria-hidden className="inline size-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></span>
+              </span>
+            </a>
           </div>
         </div>
       </article>
 
-      <div className="mt-3 grid grid-cols-2 gap-3">
-        {/* Status */}
-        <Tilt className="col-span-2 sm:col-span-1">
-          <article className={`${tile} h-full`} style={{ "--d": "150ms" } as React.CSSProperties}>
-            <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-muted">
-              <span className="relative grid size-2.5 place-items-center">
-                <span aria-hidden className="ping absolute size-full rounded-full bg-emerald-500" />
-                <span aria-hidden className="relative size-2 rounded-full bg-emerald-500" />
-              </span>
-              Currently
-            </p>
-            <h2 className="mt-3 font-display text-lg font-bold leading-tight">{profile.current.title}</h2>
-            <p className="text-sm text-muted">{profile.current.company} · since {profile.current.since}</p>
-            <p className="mt-3 border-t border-line pt-3 text-xs text-muted">Previously Lead Mobile Software Engineer, hands-on with architecture, reviews and releases.</p>
-          </article>
-        </Tilt>
+      {/* Stats */}
+      <ul aria-label="Quick facts" className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {stats.map((s, i) => (
+          <li key={s.label} className="stat card enter p-4" style={{ "--d": `${150 + i * 80}ms` } as React.CSSProperties}>
+            <s.icon aria-hidden className="size-5 text-accent" />
+            <CountUp value={s.value} className="mt-3 block font-display text-3xl font-bold tabular-nums sm:text-4xl" />
+            <span className="mt-1 block text-xs leading-snug text-muted">{s.label}</span>
+          </li>
+        ))}
+      </ul>
 
-        {/* Shipped apps */}
-        <Tilt className="col-span-2 sm:col-span-1">
-          <article className={`${tile} h-full`} style={{ "--d": "250ms" } as React.CSSProperties}>
-            <p className="font-mono text-[11px] uppercase tracking-widest text-muted">Shipped</p>
-            <ul aria-label="Featured apps" className="mt-3 flex -space-x-3">
-              {liveApps.map((p, i) => (
-                <li key={p.id} className="enter" style={{ "--d": `${400 + i * 70}ms` } as React.CSSProperties}>
-                  <AppIcon name={p.name} src={p.icon} className="size-11 border-2 border-surface" />
-                  <span className="sr-only">{p.name}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-3 text-sm"><b className="font-display text-xl">{liveApps.length}</b> apps live on the App Store and Google Play</p>
-            <a href="#apps" className="mt-2 inline-flex min-h-11 items-center gap-1 text-sm font-medium text-accent">See the apps <ArrowUpRight aria-hidden className="size-4" /></a>
-          </article>
-        </Tilt>
-      </div>
+      {/* Status */}
+      <Tilt className="mt-3">
+        <article className={`${tile} flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between`} style={{ "--d": "450ms" } as React.CSSProperties}>
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-widest text-muted">Currently</p>
+            <h2 className="mt-1 font-display text-lg font-bold leading-tight">{profile.current.title}</h2>
+            <p className="text-sm text-muted">{profile.current.company} · since {profile.current.since}</p>
+          </div>
+          <p className="border-t border-line pt-3 text-xs text-muted sm:max-w-[15rem] sm:border-l sm:border-t-0 sm:pl-4 sm:pt-0">Previously Lead Mobile Software Engineer, hands-on with architecture, reviews and releases.</p>
+        </article>
+      </Tilt>
 
       {/* Career track */}
       <article className={`${tile} mt-3`} style={{ "--d": "350ms" } as React.CSSProperties}>
@@ -170,15 +191,6 @@ export function Hero() {
         </div>
       </article>
 
-      {/* Quick facts */}
-      <ul aria-label="Quick facts" className="mt-3 grid grid-cols-3 gap-3">
-        {profile.quickFacts.map((f, i) => (
-          <li key={f.label} className="card enter p-3 sm:p-4" style={{ "--d": `${550 + i * 80}ms` } as React.CSSProperties}>
-            <span className="block font-mono text-xl font-bold text-accent sm:text-2xl">{f.value}</span>
-            <span className="mt-1 block text-xs text-muted">{f.label}</span>
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }
